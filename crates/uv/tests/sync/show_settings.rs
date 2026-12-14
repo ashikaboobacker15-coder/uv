@@ -51,9 +51,11 @@ fn show_settings_returns_before_running_commands() {
         network_settings: NetworkSettings {
             connectivity: Online,
             offline: Disabled,
-            system_certs: false,
-            bundled_certs: true,
-            custom_certificates: [CERTIFICATES],
+            certificates: CertificateSettings {
+                custom: [CERTIFICATES],
+                system: false,
+                bundled: true,
+            },
             http_proxy: None,
             https_proxy: None,
             no_proxy: None,
@@ -189,9 +191,11 @@ fn pip_compile_baseline() {
         network_settings: NetworkSettings {
             connectivity: Online,
             offline: Disabled,
-            system_certs: false,
-            bundled_certs: true,
-            custom_certificates: [CERTIFICATES],
+            certificates: CertificateSettings {
+                custom: [CERTIFICATES],
+                system: false,
+                bundled: true,
+            },
             http_proxy: None,
             https_proxy: None,
             no_proxy: None,
@@ -405,9 +409,11 @@ fn publish_resolved_settings() -> anyhow::Result<()> {
         network_settings: NetworkSettings {
             connectivity: Online,
             offline: Disabled,
-            system_certs: false,
-            bundled_certs: true,
-            custom_certificates: [CERTIFICATES],
+            certificates: CertificateSettings {
+                custom: [CERTIFICATES],
+                system: false,
+                bundled: true,
+            },
             http_proxy: None,
             https_proxy: None,
             no_proxy: None,
@@ -601,9 +607,11 @@ fn pip_install_baseline() {
         network_settings: NetworkSettings {
             connectivity: Online,
             offline: Disabled,
-            system_certs: false,
-            bundled_certs: true,
-            custom_certificates: [CERTIFICATES],
+            certificates: CertificateSettings {
+                custom: [CERTIFICATES],
+                system: false,
+                bundled: true,
+            },
             http_proxy: None,
             https_proxy: None,
             no_proxy: None,
@@ -798,9 +806,11 @@ fn lock_baseline() {
         network_settings: NetworkSettings {
             connectivity: Online,
             offline: Disabled,
-            system_certs: false,
-            bundled_certs: true,
-            custom_certificates: [CERTIFICATES],
+            certificates: CertificateSettings {
+                custom: [CERTIFICATES],
+                system: false,
+                bundled: true,
+            },
             http_proxy: None,
             https_proxy: None,
             no_proxy: None,
@@ -931,9 +941,11 @@ fn version_baseline() {
         network_settings: NetworkSettings {
             connectivity: Online,
             offline: Disabled,
-            system_certs: false,
-            bundled_certs: true,
-            custom_certificates: [CERTIFICATES],
+            certificates: CertificateSettings {
+                custom: [CERTIFICATES],
+                system: false,
+                bundled: true,
+            },
             http_proxy: None,
             https_proxy: None,
             no_proxy: None,
@@ -1079,9 +1091,11 @@ fn tool_install_baseline() {
         network_settings: NetworkSettings {
             connectivity: Online,
             offline: Disabled,
-            system_certs: false,
-            bundled_certs: true,
-            custom_certificates: [CERTIFICATES],
+            certificates: CertificateSettings {
+                custom: [CERTIFICATES],
+                system: false,
+                bundled: true,
+            },
             http_proxy: None,
             https_proxy: None,
             no_proxy: None,
@@ -5140,14 +5154,14 @@ fn system_certs_env_overrides_config() -> anyhow::Result<()> {
         .env_remove(EnvVars::UV_SYSTEM_CERTS)
         .env_remove(EnvVars::UV_BUNDLED_CERTS), @"
     ...
-         network_settings: NetworkSettings {
-             connectivity: Online,
              offline: Disabled,
-    -        system_certs: false,
-    -        bundled_certs: true,
-    +        system_certs: true,
-    +        bundled_certs: false,
-             custom_certificates: [CERTIFICATES],
+             certificates: CertificateSettings {
+                 custom: [CERTIFICATES],
+    -            system: false,
+    -            bundled: true,
+    +            system: true,
+    +            bundled: false,
+             },
              http_proxy: None,
              https_proxy: None,
     ...
@@ -5301,12 +5315,12 @@ fn explicit_bundled_certs_preview_feature() -> anyhow::Result<()> {
         .env_remove(EnvVars::UV_SYSTEM_CERTS)
         .env(EnvVars::UV_BUNDLED_CERTS, "1"), @"
     ...
-             connectivity: Online,
-             offline: Disabled,
-             system_certs: false,
-    -        bundled_certs: false,
-    +        bundled_certs: true,
-             custom_certificates: [CERTIFICATES],
+             certificates: CertificateSettings {
+                 custom: [CERTIFICATES],
+                 system: false,
+    -            bundled: false,
+    +            bundled: true,
+             },
              http_proxy: None,
              https_proxy: None,
     ...
@@ -5360,13 +5374,13 @@ fn system_certs_all_previews() {
         .env_remove(EnvVars::UV_SYSTEM_CERTS)
         .env_remove(EnvVars::UV_BUNDLED_CERTS), @"
     ...
-         network_settings: NetworkSettings {
-             connectivity: Online,
              offline: Disabled,
-    -        system_certs: true,
-    +        system_certs: false,
-             bundled_certs: false,
-             custom_certificates: [CERTIFICATES],
+             certificates: CertificateSettings {
+                 custom: [CERTIFICATES],
+    -            system: true,
+    +            system: false,
+                 bundled: false,
+             },
              http_proxy: None,
     ...
     ");
@@ -5391,13 +5405,13 @@ fn bundled_certs() {
         .env_remove(EnvVars::UV_SYSTEM_CERTS)
         .env(EnvVars::UV_BUNDLED_CERTS, "1"), @"
     ...
-         network_settings: NetworkSettings {
-             connectivity: Online,
              offline: Disabled,
-    -        system_certs: false,
-    +        system_certs: true,
-             bundled_certs: true,
-             custom_certificates: [CERTIFICATES],
+             certificates: CertificateSettings {
+                 custom: [CERTIFICATES],
+    -            system: false,
+    +            system: true,
+                 bundled: true,
+             },
              http_proxy: None,
     ...
     ");
@@ -5408,12 +5422,12 @@ fn bundled_certs() {
         .env_remove(EnvVars::UV_SYSTEM_CERTS)
         .env(EnvVars::UV_BUNDLED_CERTS, "0"), @"
     ...
-             connectivity: Online,
-             offline: Disabled,
-             system_certs: false,
-    -        bundled_certs: true,
-    +        bundled_certs: false,
-             custom_certificates: [CERTIFICATES],
+             certificates: CertificateSettings {
+                 custom: [CERTIFICATES],
+                 system: false,
+    -            bundled: true,
+    +            bundled: false,
+             },
              http_proxy: None,
              https_proxy: None,
     ...

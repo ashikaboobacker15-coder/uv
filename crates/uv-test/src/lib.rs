@@ -123,7 +123,7 @@ pub const INSTA_FILTERS: &[(&str, &str)] = &[
     ),
     // Certificate overrides and their contents depend on the host environment.
     (
-        r"(?ms)^([ \t]*custom_certificates: )(?:None|Some\(\n.*?^[ \t]*\),\n[ \t]*\)),",
+        r"(?ms)^([ \t]*certificates: CertificateSettings \{\n[ \t]*custom: )(?:None|Some\(\n.*?^[ \t]*\),\n[ \t]*\)),",
         "${1}[CERTIFICATES],",
     ),
 ];
